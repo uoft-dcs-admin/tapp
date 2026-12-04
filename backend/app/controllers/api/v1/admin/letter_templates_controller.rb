@@ -59,9 +59,11 @@ class Api::V1::Admin::LetterTemplatesController < ApplicationController
         # Because JSON encoding can mess with file contents, we
         # encode everything as base64 before sending.
         render_success(
-            file_name: @letter_template.template_file,
-            mime_type: 'text/html',
-            content: Base64.strict_encode64(template_html)
+            {
+                file_name: @letter_template.template_file,
+                mime_type: 'text/html',
+                content: Base64.strict_encode64(template_html)
+            }
         )
     end
 

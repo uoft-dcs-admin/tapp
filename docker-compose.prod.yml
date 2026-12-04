@@ -6,6 +6,8 @@ services:
         volumes:
             - "./pg_data:/backup"
             - "./backend_storage:/storage"
+    gotenberg:
+        restart: always
     db:
         restart: always
         volumes:

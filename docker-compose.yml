@@ -7,9 +7,22 @@ services:
             POSTGRES_DB: ${POSTGRES_DB}
             POSTGRES_USER: ${POSTGRES_USER}
             POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    gotenberg:
+        # Converts HTML to PDF for the backend, accessible as http://gotenberg:3000
+        image: "gotenberg/gotenberg:8.40.0"
+        command:
+            - "gotenberg"
+            # Disable unnecessary features
+            - "--chromium-disable-javascript=true"
+            - "--chromium-deny-private-ips=true"
+            - "--chromium-deny-public-ips=true"
+            - "--api-disable-download-from=true"
+            - "--webhook-disable=true"
+            - "--libreoffice-disable-routes=true"
     backend:
         depends_on:
             - "db"
+            - "gotenberg"
         command: sh -c "rm -f /app/tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"
         build:
             context: ./backend
