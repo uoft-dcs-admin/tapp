@@ -17,12 +17,12 @@ class Api::V1::Admin::DdahsController < ApplicationController
         if !params[:format].blank? && params[:format].downcase == 'pdf'
             file_name = 'ddah-acknowledgement-signature-list.pdf'
             mime_type = 'application/pdf'
-            rendered = WickedPdf.new.pdf_from_string(rendered)
+            rendered = PdfService.from_html(rendered)
         end
 
-        render_success file_name: file_name,
-                       mime_type: mime_type,
-                       content: Base64.strict_encode64(rendered)
+        render_success({ file_name: file_name,
+                         mime_type: mime_type,
+                         content: Base64.strict_encode64(rendered) })
     end
 
     # GET /ddahs/:ddah_id

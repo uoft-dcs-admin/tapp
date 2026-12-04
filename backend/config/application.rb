@@ -46,6 +46,10 @@ module Tapp
         # so we force all analyzers to be disabled
         config.active_storage.analyzers = []
 
+        # Gotenberg, Docker-based API used to convert HTML to PDF
+        config.gotenberg_url =
+            ENV.fetch('GOTENBERG_URL', 'http://gotenberg:3000').presence || 'http://gotenberg:3000'
+
         # This was added to use in the emails that send contract links.
         config.base_url =
             ENV.fetch('BASE_URL', 'localhost:3000').presence || 'localhost:3000'

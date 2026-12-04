@@ -15,7 +15,8 @@ class External::ContractsController < ActionController::Base
         if !show_params[:format].blank? &&
                show_params[:format].downcase == 'pdf'
             pdf_name = "#{@offer.position_code}-contract-#{@offer.last_name}"
-            render pdf: pdf_name, inline: rendered
+            send_data PdfService.from_html(rendered),
+                      filename: "#{pdf_name}.pdf", type: 'application/pdf', disposition: 'inline'
             return
         end
 

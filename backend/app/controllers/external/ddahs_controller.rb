@@ -18,7 +18,8 @@ class External::DdahsController < ActionController::Base
                 "#{@ddah.assignment.position.position_code}-ddah-#{
                     @ddah.assignment.applicant.last_name
                 }"
-            render pdf: pdf_name, inline: rendered
+            send_data PdfService.from_html(rendered),
+                      filename: "#{pdf_name}.pdf", type: 'application/pdf', disposition: 'inline'
             return
         end
 
